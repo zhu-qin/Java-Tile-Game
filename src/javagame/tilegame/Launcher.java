@@ -1,7 +1,5 @@
 package javagame.tilegame;
 
-import javagame.tilegame.display.Display;
-
 public class Launcher {
 	
 	

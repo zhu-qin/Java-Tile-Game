@@ -1,12 +1,12 @@
 package javagame.tilegame;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
-import java.awt.image.BufferedImage;
+
 
 import javagame.tilegame.display.Display;
-import javagame.tilegame.gfx.ImageLoader;
+import javagame.tilegame.gfx.Assets;
+import javagame.tilegame.input.KeyManager;
 
 public class Game implements Runnable{
 		
@@ -19,20 +19,40 @@ public class Game implements Runnable{
 	private BufferStrategy bs;
 	private Graphics g;
 	
-	private BufferedImage testImage;
+	
+	private State gameState;
+	private State menuState;
+	
+	//input
+	private KeyManager keyManager;
+	
+	
 	
 	public Game(String title, int width, int height) {
 		this.width = width;
 		this.height = height;
 		this.title = title;
+		keyManager = new KeyManager();
 	}
 	
 	private void init() {
 		display = new Display(title, width, height);
-		testImage = ImageLoader.loadImage("/textures/sonic.jpg");
+		display.getFrame().addKeyListener(keyManager);
+		Assets.init();
+		
+		gameState = new GameState(this);
+		menuState = new MenuState(this);
+		
+		State.setState(gameState);
 	}
 	
 	private void tick() {
+		
+		keyManager.tick();
+		
+		if (State.getState() != null) {
+			State.getState().tick();
+		}
 		
 	}
 	
@@ -45,7 +65,9 @@ public class Game implements Runnable{
 		g = bs.getDrawGraphics();
 		g.clearRect(0, 0, width, height);
 		
-		g.drawImage(testImage, 20, 20, null);
+		if (State.getState() != null) {
+			State.getState().render(g);
+		}
 		
 		bs.show();
 		g.dispose();
@@ -55,9 +77,36 @@ public class Game implements Runnable{
 	
 	public void run() {
 		init();
+		
+		int fps = 60;
+		double timePerTick = 1000000000/fps;
+		double delta = 0;
+		long now;
+		long lastTime = System.nanoTime();
+		
+		long timer = 0;
+		int ticks = 0;
+	
 		while(running) {
-			tick();
-			render();
+			now = System.nanoTime();
+			delta += (now - lastTime)/timePerTick;
+			timer += now - lastTime;
+			lastTime = now;
+			
+			
+			if (delta >= 1) {
+				tick();
+				render();
+				ticks ++;
+				delta --;
+			}
+			
+			if (timer > 1000000000) {
+				System.out.println("Ticks :" + ticks);
+				ticks = 0;
+				timer = 0;
+			}
+			
 		}
 		stop();
 	}
@@ -82,5 +131,9 @@ public class Game implements Runnable{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+	}
+	
+	public KeyManager getKeyManager() {
+		return keyManager;
 	}
 }
