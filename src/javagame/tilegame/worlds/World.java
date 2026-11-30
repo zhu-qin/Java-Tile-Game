@@ -23,6 +23,8 @@ public class World {
 		
 	}
 	
+	
+	//review this code
 	public void render(Graphics g) {
 		for (int y = 0; y < height; y++) {
 			for (int x = 0; x < width; x++) {
