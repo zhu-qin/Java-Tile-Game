@@ -7,9 +7,10 @@ public abstract class State {
 	public static State currentState = null;
 	
 	protected Game game;
+	protected Handler handler;
 	
-	public State(Game game) {
-		this.game = game;
+	public State(Handler handler) {
+		this.handler = handler;
 	}
 	
 	public static void setState(State state) {

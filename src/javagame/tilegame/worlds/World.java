@@ -3,19 +3,20 @@ package javagame.tilegame.worlds;
 import java.awt.Graphics;
 
 import javagame.tilegame.Game;
+import javagame.tilegame.Handler;
 import javagame.tilegame.tiles.Tile;
 import javagame.tilegame.utils.Utils;
 
 public class World {
 	
-	private Game game;
+	private Handler handler;
 	public int width, height;
 	public int spawnX, spawnY;
 	
 	public int[][] tiles;
 	
-	public World(Game game, String path) {
-		this.game = game;
+	public World(Handler handler, String path) {
+		this.handler = handler;
 		loadWorld(path);
 	}
 	
@@ -26,15 +27,25 @@ public class World {
 	
 	//review this code
 	public void render(Graphics g) {
-		for (int y = 0; y < height; y++) {
-			for (int x = 0; x < width; x++) {
-				getTile(x,y).render(g, (int)(x*Tile.TILE_WIDTH - game.getGameCamera().getxOffSet()), 
-						(int)(y*Tile.TILE_HEIGHT - game.getGameCamera().getyOffSet()));
+		int xStart = (int) Math.max(0, handler.getGameCamera().getxOffSet()/Tile.TILE_WIDTH);
+		int xEnd = (int) Math.min(width, (handler.getGameCamera().getxOffSet() + handler.getWidth())/Tile.TILE_WIDTH + 1);
+		int yStart = (int) Math.max(0, handler.getGameCamera().getyOffSet()/Tile.TILE_HEIGHT);
+		int yEnd = (int) Math.min(height, (handler.getGameCamera().getyOffSet() + handler.getHeight())/Tile.TILE_HEIGHT + 1);
+		
+		
+		for (int y = yStart; y < yEnd; y++) {
+			for (int x = xStart; x < xEnd; x++) {
+				getTile(x,y).render(g, (int)(x*Tile.TILE_WIDTH - handler.getGameCamera().getxOffSet()), 
+						(int)(y*Tile.TILE_HEIGHT - handler.getGameCamera().getyOffSet()));
 			}
 		}
 	}
 	
 	public Tile getTile(int x, int y) {
+		if (x < 0 || y < 0 || x > width || y > height) {
+			return Tile.grassTile;
+		}
+		
 		Tile t = Tile.tiles[tiles[x][y]];
 		if (t == null) {
 			return Tile.tiles[1];
@@ -61,5 +72,13 @@ public class World {
 		
 		
 		
+	}
+	
+	public int getWdith() {
+		return width;
+	}
+	
+	public int getHeight() {
+		return height;
 	}
 }

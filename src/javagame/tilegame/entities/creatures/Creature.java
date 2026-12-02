@@ -3,7 +3,9 @@ package javagame.tilegame.entities.creatures;
 import java.awt.Graphics;
 
 import javagame.tilegame.Game;
+import javagame.tilegame.Handler;
 import javagame.tilegame.entities.Entity;
+import javagame.tilegame.tiles.Tile;
 
 public abstract class Creature extends Entity {
 	
@@ -16,8 +18,8 @@ public abstract class Creature extends Entity {
 	protected float speed;
 	protected float xMove, yMove;
 	
-	public Creature(Game game, float x, float y, int width, int height) {
-		super(game,x,y, width, height);
+	public Creature(Handler handler, float x, float y, int width, int height) {
+		super(handler,x,y, width, height);
 		health = Creature.DEFAULT_HEALTH;
 		speed = Creature.DEFAULT_SPEED;
 		xMove = 0;
@@ -25,8 +27,58 @@ public abstract class Creature extends Entity {
 	}
 	
 	public void move() {
-		x += xMove;
-		y += yMove;
+		moveX();
+		moveY();
+	}
+	
+	public void moveX() {
+		if (xMove > 0) { //moving right
+			int tx = (int)(x + xMove + bounds.x + bounds.width)/Tile.TILE_WIDTH;
+			if (!collisionWithTile(tx,(int) (y + bounds.y)/Tile.TILE_HEIGHT) && 
+				!collisionWithTile(tx, (int) (y + bounds.y + bounds.height)/Tile.TILE_HEIGHT)	
+					) {
+				x += xMove;
+			} else {
+				x = tx*Tile.TILE_WIDTH - bounds.x - bounds.width - 1; 
+			};
+			
+		} else if (xMove < 0) { // moving left
+			int tx = (int)(x + xMove + bounds.x)/Tile.TILE_WIDTH;
+			if (!collisionWithTile(tx,(int) (y + bounds.y)/Tile.TILE_HEIGHT) && 
+				!collisionWithTile(tx,(int) (y + bounds.y + bounds.height)/Tile.TILE_HEIGHT)	
+					) {
+				x += xMove;
+			} else {
+				x = tx*Tile.TILE_WIDTH + Tile.TILE_WIDTH - bounds.x;
+			};
+		}
+	}
+	
+	public void moveY() {
+		if (yMove < 0) { //moving up
+			int ty = (int)(y + yMove + bounds.y)/Tile.TILE_HEIGHT;
+			if (!collisionWithTile((int)(x + bounds.x)/Tile.TILE_WIDTH, ty) && 
+				!collisionWithTile((int)(x + bounds.x + bounds.width)/Tile.TILE_WIDTH, ty)
+					) {
+				y += yMove;
+			} else {
+				y = ty*Tile.TILE_HEIGHT + Tile.TILE_HEIGHT - bounds.y;
+			}
+			
+		} else if (yMove > 0) { //moving down
+			int ty = (int)(y + yMove + bounds.y + bounds.height)/Tile.TILE_HEIGHT;
+			if (!collisionWithTile((int)(x + bounds.x)/Tile.TILE_WIDTH, ty) && 
+				!collisionWithTile((int)(x + bounds.x + bounds.width)/Tile.TILE_WIDTH, ty)
+					) {
+				y += yMove;
+			} else {
+				y = ty*Tile.TILE_HEIGHT - bounds.y - bounds.height - 1;
+			}
+		}
+	}
+	
+	protected boolean collisionWithTile(int x, int y) {
+		return handler.getWorld().getTile(x, y).isSolid();
 	}
 
 	public int getHealth() {

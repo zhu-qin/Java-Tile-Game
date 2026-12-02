@@ -10,10 +10,13 @@ public class GameState extends State {
 	private Player player;
 	private World world;
 	
-	public GameState(Game game) {
-		super(game);
-		player = new Player(game, 0,0);
-		world = new World(game, "res/worlds/world1.txt");
+	public GameState(Handler handler) {
+		super(handler);
+		world = new World(handler, "res/worlds/world1.txt");
+		handler.setWorld(world);
+		
+		player = new Player(handler, 0,0);
+	
 	
 	}
 

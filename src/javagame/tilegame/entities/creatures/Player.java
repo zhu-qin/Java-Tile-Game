@@ -1,48 +1,113 @@
 package javagame.tilegame.entities.creatures;
 
+import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
 
 import javagame.tilegame.Game;
+import javagame.tilegame.Handler;
+import javagame.tilegame.gfx.Animation;
 import javagame.tilegame.gfx.Assets;
 
 public class Player extends Creature {
 	
+	//animations
+	private Animation animateDown, animateUp, animateLeft, animateRight;
+	private BufferedImage lastFrame;
 	
-	public Player(Game game, float x, float y) {
-		super(game, x,y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+	public Player(Handler handler, float x, float y) {
+		super(handler, x,y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
+		
+		bounds.x = 8;
+		bounds.y = 24;
+		bounds.width = 24;
+		bounds.height = 32;
+		this.setWidth(44);
+		
+		animateDown = new Animation(100, Assets.player_down);
+		animateUp = new Animation(100, Assets.player_up);
+		animateLeft = new Animation(100, Assets.player_left);
+		animateRight = new Animation(100, Assets.player_right);
 	}
 
 	@Override
 	public void tick() {
+		//animations
+		
+		animateDown.tick();
+		animateUp.tick();
+		animateLeft.tick();
+		animateRight.tick();
+
 		getInput();
 		move();
-		game.getGameCamera().centerOnEntity(this);	
+		handler.getGameCamera().centerOnEntity(this);	
 	}
 	
 	public void getInput() {
 		xMove = 0;
 		yMove = 0;
-		if (game.getKeyManager().up) {
+		if (handler.getKeyManager().up) {
 			yMove = -speed;
 		}
 		
-		if (game.getKeyManager().down) {
+		if (handler.getKeyManager().down) {
 			yMove = speed;
 		}
 		
-		if (game.getKeyManager().left) {
+		if (handler.getKeyManager().left) {
 			xMove = -speed;
 		}
 		
-		if (game.getKeyManager().right) {
+		if (handler.getKeyManager().right) {
 			xMove = speed;
 		}
 	}
 
 	@Override
 	public void render(Graphics g) {
-		g.drawImage(Assets.player, (int)(x - game.getGameCamera().getxOffSet()), 
-				(int)(y - game.getGameCamera().getyOffSet()), width, height, null);
+		g.drawImage( getCurrentAnimationFrame(), (int)(x - handler.getGameCamera().getxOffSet()), 
+				(int)(y - handler.getGameCamera().getyOffSet()), width, height, null);
+		
+//		g.setColor(Color.red);
+//		g.fillRect((int) (x + bounds.x - handler.getGameCamera().getxOffSet()),
+//				(int) (y + bounds.y - handler.getGameCamera().getyOffSet()), 
+//				bounds.width, bounds.height);
+	}
+	
+	private BufferedImage getCurrentAnimationFrame() {
+		
+		if (xMove < 0) {
+			lastFrame = animateLeft.getLastFrame();
+			return animateLeft.getCurrentFrame();
+		}
+		
+		if (xMove > 0) {
+			lastFrame = animateRight.getLastFrame();
+			return animateRight.getCurrentFrame();
+		}
+		
+		if (yMove < 0) {
+			lastFrame = animateUp.getLastFrame();
+			return animateUp.getCurrentFrame();
+		}
+		
+		if (yMove > 0) {
+			lastFrame = animateDown.getLastFrame();
+			return animateDown.getCurrentFrame();
+		}
+		
+		if (xMove == 0 && yMove == 0) {
+			if (lastFrame == null) {
+				return animateDown.getRestingFrame();
+			} else {
+				return lastFrame;
+			}
+		} else {
+			return animateDown.getRestingFrame();
+		}
+		
+
 	}
 
 }
