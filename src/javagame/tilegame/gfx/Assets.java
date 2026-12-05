@@ -14,6 +14,11 @@ public class Assets {
 	public static BufferedImage[] player_left;
 	public static BufferedImage[] player_right;
 	
+	public static BufferedImage[] player_up_right;
+	public static BufferedImage[] player_up_left;
+	public static BufferedImage[] player_down_right;
+	public static BufferedImage[] player_down_left;
+	
 	
 	public static void init() {
 		SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/player.png"));
@@ -39,9 +44,31 @@ public class Assets {
 			player_right[x] = sheet.crop(x*playerWidth, 6*playerHeight, playerWidth, playerHeight);
 		}
 		
+		player_up_right = new BufferedImage[6];
+		for (int x = 0; x < player_up_right.length; x ++) {
+			player_up_right[x] = sheet.crop(x*playerWidth, 5*playerHeight, playerWidth, playerHeight);
+		}
+		
+		player_up_left = new BufferedImage[6];
+		for (int x = 0; x < player_up_left.length; x ++) {
+			player_up_left[x] = sheet.crop(x*playerWidth, 3*playerHeight, playerWidth, playerHeight);
+		}
+		
+		player_down_right = new BufferedImage[6];
+		for (int x = 0; x < player_down_right.length; x ++) {
+			player_down_right[x] = sheet.crop(x*playerWidth, 7*playerHeight, playerWidth, playerHeight);
+		}
+		
+		player_down_left = new BufferedImage[6];
+		for (int x = 0; x < player_down_left.length; x ++) {
+			player_down_left[x] = sheet.crop(x*playerWidth, 1*playerHeight, playerWidth, playerHeight);
+		}
+		
 		player = sheet.crop(0, 0, 165, 240);
 		rock = sheetTiles.crop(16, 128, 16, 16);
 		grass = sheetTiles.crop(16, 80, 16, 16);
 		dirt = sheetTiles.crop(16, 96, 16, 16);
+		
+		tree = sheetTiles.crop(64, 160, 16, 16);
 	}
 }

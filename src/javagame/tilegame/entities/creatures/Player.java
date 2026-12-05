@@ -13,6 +13,7 @@ public class Player extends Creature {
 	
 	//animations
 	private Animation animateDown, animateUp, animateLeft, animateRight;
+	private Animation animateUpRight, animateUpLeft, animateDownRight, animateDownLeft;
 	private BufferedImage lastFrame;
 	
 	public Player(Handler handler, float x, float y) {
@@ -28,6 +29,11 @@ public class Player extends Creature {
 		animateUp = new Animation(100, Assets.player_up);
 		animateLeft = new Animation(100, Assets.player_left);
 		animateRight = new Animation(100, Assets.player_right);
+		
+		animateUpRight = new Animation(100, Assets.player_up_right);
+		animateUpLeft = new Animation(100, Assets.player_up_left);
+		animateDownRight = new Animation(100, Assets.player_down_right);
+		animateDownLeft = new Animation(100, Assets.player_down_left);
 	}
 
 	@Override
@@ -38,6 +44,12 @@ public class Player extends Creature {
 		animateUp.tick();
 		animateLeft.tick();
 		animateRight.tick();
+		
+		animateUpRight.tick();
+		animateUpLeft.tick();
+		
+		animateDownRight.tick();
+		animateDownLeft.tick();
 
 		getInput();
 		move();
@@ -76,6 +88,29 @@ public class Player extends Creature {
 	}
 	
 	private BufferedImage getCurrentAnimationFrame() {
+		if (xMove > 0 && yMove < 0) {
+			lastFrame = animateUpRight.getLastFrame();
+			return animateUpRight.getCurrentFrame();
+		}
+		
+		if (xMove < 0 && yMove < 0) {
+			lastFrame = animateUpLeft.getLastFrame();
+			return animateUpLeft.getCurrentFrame();
+		}
+		
+		
+		if (xMove > 0 && yMove > 0) {
+			lastFrame = animateDownRight.getLastFrame();
+			return animateDownRight.getCurrentFrame();
+		}
+		
+		if (xMove < 0 && yMove > 0) {
+			lastFrame = animateDownLeft.getLastFrame();
+			return animateDownLeft.getCurrentFrame();
+		}
+		
+		
+		
 		
 		if (xMove < 0) {
 			lastFrame = animateLeft.getLastFrame();

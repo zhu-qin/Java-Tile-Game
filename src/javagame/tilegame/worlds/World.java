@@ -4,6 +4,9 @@ import java.awt.Graphics;
 
 import javagame.tilegame.Game;
 import javagame.tilegame.Handler;
+import javagame.tilegame.entities.EntityManager;
+import javagame.tilegame.entities.creatures.Player;
+import javagame.tilegame.entities.staticEntities.Tree;
 import javagame.tilegame.tiles.Tile;
 import javagame.tilegame.utils.Utils;
 
@@ -12,16 +15,26 @@ public class World {
 	private Handler handler;
 	public int width, height;
 	public int spawnX, spawnY;
+	private EntityManager entityManager;
 	
 	public int[][] tiles;
 	
 	public World(Handler handler, String path) {
 		this.handler = handler;
+		entityManager = new EntityManager(handler, new Player(handler,20,20));
+		
+		entityManager.addEntity(new Tree(handler, 100, 100));
+		entityManager.addEntity(new Tree(handler, 50, 100));
+		entityManager.addEntity(new Tree(handler, 25, 100));
+		
 		loadWorld(path);
+		
+		entityManager.getPlayer().setX(spawnX);
+		entityManager.getPlayer().setY(spawnY);
 	}
 	
 	public void tick() {
-		
+		entityManager.tick();
 	}
 	
 	
@@ -39,16 +52,19 @@ public class World {
 						(int)(y*Tile.TILE_HEIGHT - handler.getGameCamera().getyOffSet()));
 			}
 		}
+		
+		//render entities
+		entityManager.render(g);
 	}
 	
 	public Tile getTile(int x, int y) {
-		if (x < 0 || y < 0 || x > width || y > height) {
+		if (x < 0 || y < 0 || x >= width || y >= height) {
 			return Tile.grassTile;
 		}
 		
 		Tile t = Tile.tiles[tiles[x][y]];
 		if (t == null) {
-			return Tile.tiles[1];
+			return Tile.grassTile;
 		}
 		return t;
 	}
