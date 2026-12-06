@@ -8,6 +8,7 @@ import javagame.tilegame.display.Display;
 import javagame.tilegame.gfx.Assets;
 import javagame.tilegame.gfx.GameCamera;
 import javagame.tilegame.input.KeyManager;
+import javagame.tilegame.input.MouseManager;
 
 public class Game implements Runnable{
 		
@@ -21,11 +22,12 @@ public class Game implements Runnable{
 	private Graphics g;
 	
 	
-	private State gameState;
-	private State menuState;
+	public State gameState;
+	public State menuState;
 	
 	//input
 	private KeyManager keyManager;
+	private MouseManager mouseManager;
 	
 	//camera
 	private GameCamera gameCamera;
@@ -40,20 +42,26 @@ public class Game implements Runnable{
 		this.height = height;
 		this.title = title;
 		keyManager = new KeyManager();
+		mouseManager = new MouseManager();
 	}
 	
 	private void init() {
 		display = new Display(title, width, height);
 		display.getFrame().addKeyListener(keyManager);
-		Assets.init();
+		display.getFrame().addMouseListener(mouseManager);
+		display.getFrame().addMouseMotionListener(mouseManager);
+		display.getCanvas().addMouseListener(mouseManager);
+		display.getCanvas().addMouseMotionListener(mouseManager);
 		
+		
+		Assets.init();
 		handler = new Handler(this);
 		gameCamera = new GameCamera(handler,0,0);
 		
 		gameState = new GameState(handler);
 		menuState = new MenuState(handler);
 		
-		State.setState(gameState);
+		State.setState(menuState);
 	}
 	
 	private void tick() {
@@ -145,6 +153,11 @@ public class Game implements Runnable{
 	
 	public KeyManager getKeyManager() {
 		return keyManager;
+	}
+	
+	public MouseManager getMouseManager() {
+		return mouseManager;
+		
 	}
 	
 	public GameCamera getGameCamera() {

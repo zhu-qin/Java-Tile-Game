@@ -19,10 +19,13 @@ public class Assets {
 	public static BufferedImage[] player_down_right;
 	public static BufferedImage[] player_down_left;
 	
+	public static BufferedImage[] c_button;
+	
 	
 	public static void init() {
 		SpriteSheet sheet = new SpriteSheet(ImageLoader.loadImage("/textures/player.png"));
 		SpriteSheet sheetTiles = new SpriteSheet(ImageLoader.loadImage("/textures/tiles.png"));
+		SpriteSheet buttonTiles = new SpriteSheet(ImageLoader.loadImage("/textures/test_tiles.png"));
 		
 		player_down = new BufferedImage[6];
 		for (int x = 0; x < player_down.length; x ++) {
@@ -70,5 +73,8 @@ public class Assets {
 		dirt = sheetTiles.crop(16, 96, 16, 16);
 		
 		tree = sheetTiles.crop(64, 160, 16, 16);
+		
+		c_button = new BufferedImage[1];
+		c_button[0] = buttonTiles.crop(112, 224, 16, 16);
 	}
 }

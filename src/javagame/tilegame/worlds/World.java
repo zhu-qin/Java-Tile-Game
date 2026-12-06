@@ -24,8 +24,8 @@ public class World {
 		entityManager = new EntityManager(handler, new Player(handler,20,20));
 		
 		entityManager.addEntity(new Tree(handler, 100, 100));
-		entityManager.addEntity(new Tree(handler, 50, 100));
-		entityManager.addEntity(new Tree(handler, 25, 100));
+		entityManager.addEntity(new Tree(handler, 50, 200));
+		entityManager.addEntity(new Tree(handler, 25, 300));
 		
 		loadWorld(path);
 		
@@ -33,6 +33,10 @@ public class World {
 		entityManager.getPlayer().setY(spawnY);
 	}
 	
+	public EntityManager getEntityManager() {
+		return entityManager;
+	}
+
 	public void tick() {
 		entityManager.tick();
 	}

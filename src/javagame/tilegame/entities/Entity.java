@@ -23,6 +23,22 @@ public abstract class Entity {
 		bounds = new Rectangle(0, 0, width, height);
 	}
 	
+	public Rectangle getCollisionBounds(float xOffSet, float yOffSet) {
+		return new Rectangle((int) (x + bounds.x + xOffSet),(int) (y + bounds.y + yOffSet), bounds.width, bounds.height );
+	}
+	
+	public boolean checkEntityCollisions(float xOffSet, float yOffSet) {
+		for (Entity e: handler.getWorld().getEntityManager().getEntities()) {
+			if (e.equals(this)) {
+				continue;
+			}
+			if (e.getCollisionBounds(0f, 0f).intersects(getCollisionBounds(xOffSet, yOffSet))) {
+				return true;
+			}
+		}
+		return false;
+	}
+	
 	public float getX() {
 		return x;
 	}
