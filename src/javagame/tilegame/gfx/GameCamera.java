@@ -34,6 +34,8 @@ public class GameCamera {
 	public void centerOnEntity(Entity e) {
 		xOffSet = e.getX() - handler.getWidth()/2 + e.getWidth()/2;
 		yOffSet = e.getY() - handler.getHeight()/2 + e.getHeight()/2;
+//		xOffSet = e.getX();
+//		yOffSet = e.getY();
 		checkBlankSpace();
 	}
 	

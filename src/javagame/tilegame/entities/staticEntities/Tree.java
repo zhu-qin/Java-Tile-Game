@@ -18,6 +18,10 @@ public class Tree extends StaticEntity {
 		bounds.width = width - 20;
 		bounds.height = (int) (height - height/1.5f);
 	}
+	
+	public void die() {
+		System.out.println("Dead Tree");
+	}
 
 	@Override
 	public void tick() {
