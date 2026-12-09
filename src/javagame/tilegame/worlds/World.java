@@ -7,6 +7,7 @@ import javagame.tilegame.Handler;
 import javagame.tilegame.entities.EntityManager;
 import javagame.tilegame.entities.creatures.Player;
 import javagame.tilegame.entities.staticEntities.Tree;
+import javagame.tilegame.items.ItemManager;
 import javagame.tilegame.tiles.Tile;
 import javagame.tilegame.utils.Utils;
 
@@ -16,12 +17,16 @@ public class World {
 	public int width, height;
 	public int spawnX, spawnY;
 	private EntityManager entityManager;
+	private ItemManager itemManager;
 	
 	public int[][] tiles;
 	
 	public World(Handler handler, String path) {
 		this.handler = handler;
 		entityManager = new EntityManager(handler, new Player(handler,20,20));
+		itemManager = new ItemManager(handler);
+		
+		
 		
 		entityManager.addEntity(new Tree(handler, 100, 100));
 		entityManager.addEntity(new Tree(handler, 50, 200));
@@ -38,6 +43,7 @@ public class World {
 	}
 
 	public void tick() {
+		itemManager.tick();
 		entityManager.tick();
 	}
 	
@@ -58,9 +64,27 @@ public class World {
 		}
 		
 		//render entities
+		itemManager.render(g);
 		entityManager.render(g);
+		
 	}
 	
+	public Handler getHandler() {
+		return handler;
+	}
+
+	public void setHandler(Handler handler) {
+		this.handler = handler;
+	}
+
+	public ItemManager getItemManager() {
+		return itemManager;
+	}
+
+	public void setItemManager(ItemManager itemManager) {
+		this.itemManager = itemManager;
+	}
+
 	public Tile getTile(int x, int y) {
 		if (x < 0 || y < 0 || x >= width || y >= height) {
 			return Tile.grassTile;

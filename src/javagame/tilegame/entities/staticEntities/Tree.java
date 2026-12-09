@@ -5,6 +5,7 @@ import java.awt.Graphics;
 
 import javagame.tilegame.Handler;
 import javagame.tilegame.gfx.Assets;
+import javagame.tilegame.items.Item;
 import javagame.tilegame.tiles.Tile;
  
 public class Tree extends StaticEntity {
@@ -21,6 +22,7 @@ public class Tree extends StaticEntity {
 	
 	public void die() {
 		System.out.println("Dead Tree");
+		handler.getWorld().getItemManager().addItem(Item.rockItem.createItem((int) x, (int) y));
 	}
 
 	@Override
