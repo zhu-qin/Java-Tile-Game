@@ -10,6 +10,7 @@ import javagame.tilegame.Handler;
 import javagame.tilegame.entities.Entity;
 import javagame.tilegame.gfx.Animation;
 import javagame.tilegame.gfx.Assets;
+import javagame.tilegame.inventory.Inventory;
 
 public class Player extends Creature {
 	
@@ -17,7 +18,10 @@ public class Player extends Creature {
 	private Animation animateDown, animateUp, animateLeft, animateRight;
 	private Animation animateUpRight, animateUpLeft, animateDownRight, animateDownLeft;
 	private BufferedImage lastFrame;
-	private long lastAttackTimer, attackCooldown = 200, attackTimer = lastAttackTimer;
+	private long lastAttackTimer, attackCooldown = 500, attackTimer = lastAttackTimer;
+	
+	
+	private Inventory inventory;
 	
 	public Player(Handler handler, float x, float y) {
 		super(handler, x,y, Creature.DEFAULT_CREATURE_WIDTH, Creature.DEFAULT_CREATURE_HEIGHT);
@@ -37,6 +41,9 @@ public class Player extends Creature {
 		animateUpLeft = new Animation(100, Assets.player_up_left);
 		animateDownRight = new Animation(100, Assets.player_down_right);
 		animateDownLeft = new Animation(100, Assets.player_down_left);
+		
+		
+		inventory = new Inventory(handler);
 	}
 	
 	public void die() {
@@ -84,7 +91,6 @@ public class Player extends Creature {
 			}
 			
 			if (e.getCollisionBounds(0,0).intersects(ar)) {
-				System.out.println("Hurt");
 				e.hurt(1);
 				return;
 			}
@@ -112,6 +118,8 @@ public class Player extends Creature {
 		move();
 		handler.getGameCamera().centerOnEntity(this);	
 		checkAttacks();
+		
+		inventory.tick();
 	}
 	
 	public void getInput() {
@@ -148,6 +156,9 @@ public class Player extends Creature {
 		g.fillRect((int) (x  - handler.getGameCamera().getxOffSet()),
 				(int) (y - handler.getGameCamera().getyOffSet()), 
 				3, 3);
+		
+		
+		inventory.render(g);
 	}
 	
 	private BufferedImage getCurrentAnimationFrame() {
@@ -206,6 +217,14 @@ public class Player extends Creature {
 		}
 		
 
+	}
+	
+	public Inventory getInventory() {
+		return inventory;
+	}
+	
+	public void setInventory(Inventory inventory) {
+		this.inventory = inventory;
 	}
 
 }

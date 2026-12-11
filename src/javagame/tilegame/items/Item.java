@@ -1,6 +1,7 @@
 package javagame.tilegame.items;
 
 import java.awt.Graphics;
+import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 
 import javagame.tilegame.Handler;
@@ -13,25 +14,41 @@ public class Item {
 	public static Item woodItem = new Item(Assets.tree, "Wood", 0);
 	public static Item rockItem = new Item(Assets.rock, "Rock", 1);
 	
-	public static final int ITEM_WIDTH = 32, ITEM_HEIGHT = 32, PICKED_UP = -1;
+	public static final int ITEM_WIDTH = 32, ITEM_HEIGHT = 32;
 	
 	protected Handler handler;
 	protected BufferedImage texture;
 	protected String name;
 	protected int id = 0;
 	protected int x,y,count; 
+	protected boolean pickedUp = false;
+	
+	protected Rectangle bounds;
 	
 	public Item(BufferedImage texture, String name, int id ) {
 		this.texture = texture;
 		this.name = name;
 		this.id = id;
+		bounds = new Rectangle(x, y, ITEM_WIDTH, ITEM_HEIGHT);
+		
 		
 		count = 1;
 		items[id] = this;
 	}
 	
+	public boolean isPickedUp() {
+		return pickedUp;
+	}
+
+	public void setPickedUp(boolean pickedUp) {
+		this.pickedUp = pickedUp;
+	}
+
 	public void tick() {
-		
+		if (handler.getWorld().getEntityManager().getPlayer().getCollisionBounds(0f, 0f).intersects(bounds)) {
+			pickedUp = true;
+			handler.getWorld().getEntityManager().getPlayer().getInventory().addItem(this);
+		}		
 	}
 	
 	public void render(Graphics g) {
@@ -55,6 +72,8 @@ public class Item {
 	public void setPosition(int x, int y) {
 		this.x = x;
 		this.y = y;
+		bounds.x = x;
+		bounds.y = y;
 	}
 	
 	public Handler getHandler() {

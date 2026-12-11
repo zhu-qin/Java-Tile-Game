@@ -46,12 +46,12 @@ public abstract class Entity {
 	public abstract void die();
 	
 	public void hurt(int amt) {
+		System.out.println(this.getClass().getSimpleName() + " is Hurt");
 		health -= amt;
 		if (health <= 0) {
 			active = false;
+			die();
 		}
-		die();
-		
 	}
 	
 	public float getX() {
